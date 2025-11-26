@@ -1,5 +1,7 @@
 import streamlit as st
 import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
 from streamlit_gsheets import GSheetsConnection
 import data_processing
 import model
@@ -39,4 +41,10 @@ pred = cfb_model.bayes_pred(home_game,
                      good_conf, 
                      opp_good_conf, 
                      point_differential)
-st.write(pred)
+
+#Adding a distribution plot 
+fig, ax = plt.subplots(figsize=(8, 6))
+sns.histplot(pred, ax = ax)
+ax.set_title("Rank Change") 
+st.pyplot(fig)
+#st.write(pred)

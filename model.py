@@ -48,5 +48,5 @@ class model(object):
         #print(beta.shape)
         #print(X.shape)
         res = np.sum(beta * X , axis = 0) + intecept
-        res = sum(res)/len(res)
+        #res = sum(res)/len(res)
         return(res)
