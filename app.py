@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 import seaborn as sns
 import matplotlib.pyplot as plt
 from streamlit_gsheets import GSheetsConnection
@@ -17,8 +18,8 @@ st.write("Select your scenario")
 team = st.selectbox('Team:', cfb_input.teams)
 
 #Set up the mask based on the team selected 
-opp_mask = data_processing.data["Team"] == team
-opponents = list(set(data_processing.data[opp_mask]["opponent"]))
+opp_mask = cfb_input.data["Team"] == team
+opponents = list(set(cfb_input.data[opp_mask]["opponent"]))
 opponent = st.selectbox("Opponent:", sorted(opponents))
 
 #Now allow for the points to be selected 
@@ -42,9 +43,13 @@ pred = cfb_model.bayes_pred(home_game,
                      opp_good_conf, 
                      point_differential)
 
+#Get the rank of the selected team 
+rank = cfb_input.get_rank(team)
+
+#Add the rank to the prediction delta 
+pred_rank = pred + rank
 #Adding a distribution plot 
 fig, ax = plt.subplots(figsize=(8, 6))
-sns.histplot(pred, ax = ax)
-ax.set_title("Rank Change") 
+sns.histplot(pred_rank, ax = ax)
+ax.set_title("Range of Predicted Rank") 
 st.pyplot(fig)
-#st.write(pred)

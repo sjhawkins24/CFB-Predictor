@@ -1,12 +1,5 @@
 import pandas as pd
-#Importing the 2025 year data 
-data = pd.read_csv("CollegeFootballRankings2025.csv")
-
-#Grabbing the team names, and treating it as a set so it's just the unique 
-#team names
-teams = set(data["Team"])
-teams = list(teams)
-teams = sorted(teams)
+import numpy as np
 
 class cfb_data(object): 
     #Reading in the data
@@ -54,6 +47,15 @@ class cfb_data(object):
         good_conf, 
         opp_good_conf,
         point_differential)
+    
+    def get_rank(self, 
+                 team): 
+        rank = self.data[self.data["Team"] == team]["AP/CFP"].iloc[0]
+        if rank == "--":
+            rank = 0
+        rank = int(rank)
+        return(rank)
+
 
 
     
