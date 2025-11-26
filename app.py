@@ -10,8 +10,8 @@ conn = st.connection("gsheets", type=GSheetsConnection)
 st. title("College Football Predictor")
 st.write("Select your scenario")
 
-
-team = st.selectbox('Team:', data_processing.teams)
+cfb_weeks = data_processing.cfb_data()
+team = st.selectbox('Team:', cfb_weeks.teams)
 
 #Set up the mask based on the team selected 
 opp_mask = data_processing.data["Team"] == team
